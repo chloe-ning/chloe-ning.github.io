@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261130142347">
+<link rel="stylesheet" href="assets/css/style.css?v=20261130142616">
 </head>
 <body>
 <div class="hero-name"><span class="nm">Chloe</span><span>Based in Barcelona</span><span>18310880363</span></div>
@@ -82,9 +82,9 @@
     <div class="top">
       <div class="l">
         <span class="pill ap" style="--ay:100px;--ar:3deg">WORK EXPERIENCE</span>
-        <p class="lead">13 年设计工作经验，专家级 UX/UI 岗位，3 年半 UX Leader 管理经验，带领 20+ 人设计团队；历经腾讯、小米、百度、京东、微博与 Gate.io，从智能硬件、社交产品到 Web3 金融平台。</p>
+        <p class="lead ap" style="--ad:.15s">13 年设计工作经验，专家级 UX/UI 岗位，3 年半 UX Leader 管理经验，带领 20+ 人设计团队；历经腾讯、小米、百度、京东、微博与 Gate.io，从智能硬件、社交产品到 Web3 金融平台。</p>
       </div>
-      <a class="line-btn" href="assets/Chloe_CV.pdf" target="_blank" rel="noopener">下载 CV</a>
+      <a class="line-btn ap" style="--ad:.3s" href="assets/Chloe_CV.pdf" target="_blank" rel="noopener">下载 CV</a>
     </div>
     <div class="jobs" id="jobs"></div>
   </div>
@@ -226,10 +226,10 @@ const JOBS=[
 const tag=(t,hi)=>`<span class="jtag${hi?' hi':''}"><i>#</i>${t}</span>`;
 document.getElementById('jobs').innerHTML=JOBS.map((j,i)=>{
   const tags=j[3].map(t=>tag(t)).join('')+(j[4]?(j[3].length?'<span class="br"></span>':'')+tag(j[4],1):'');
-  return `<div class="job${i<5?' ap':''}" style="--ay:50px"><div class="co">${j[0]}<small>${j[1]}</small></div><div class="jtext"><p class="desc">${j[2]}</p>${tags?`<div class="jtags">${tags}</div>`:''}</div></div>`;
+  return `<div class="job${i<5?' rise':''}"><div class="co">${j[0]}<small>${j[1]}</small></div><div class="jtext"><p class="desc">${j[2]}</p>${tags?`<div class="jtags">${tags}</div>`:''}</div></div>`;
 }).join('');
 </script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/main.js?v=20261130142347"></script>
+<script src="assets/js/main.js?v=20261130142616"></script>
 </body>
 </html>

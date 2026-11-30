@@ -89,7 +89,7 @@
   /* ---- appear-on-view (.ap / .reveal), stats replay ---- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.08 });
+  }), { threshold: 0, rootMargin: '0px 0px -14% 0px' });
   document.querySelectorAll('.ap, .reveal').forEach(el => io.observe(el));
   const stats = document.querySelector('.stats');
   if (stats) new IntersectionObserver(es => es.forEach(e => stats.classList.toggle('in', e.isIntersecting)), { threshold: 0.35 }).observe(stats);
@@ -131,6 +131,7 @@
   const top = document.querySelector('.totop');
   const tabs = [...document.querySelectorAll('.pbar .tabs a')];
   const tabTargets = tabs.map(a => document.querySelector(a.getAttribute('href')));
+  const riseRows = [...document.querySelectorAll('.rise')];
   let lastY = scrollY;
 
   function onScroll() {
@@ -171,6 +172,14 @@
         ptitle.style.setProperty('--b', (18 * clamp(1 - p / 0.8)).toFixed(1) + 'px');
       }
     }
+
+    // work rows rise into place as they travel from the bottom to the middle of the screen
+    if (!reduce) riseRows.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh * 0.5));
+      el.style.transform = `translate3d(0,${(1 - p) * 50}px,0)`;
+      el.style.opacity = (0.15 + 0.85 * p).toFixed(3);
+    });
 
     // letter colour reveal (start at 75% of screen, done at 15%)
     colorBlocks.forEach(({ el, chars }) => {

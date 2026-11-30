@@ -485,3 +485,9 @@ body.menu-open .hero-name{opacity:0}
 .pcard .info p{font-family:"Manrope","PingFang SC",sans-serif;font-size:17px;font-weight:300;line-height:1.7;color:#fff}
 .pcard .tag{font-family:"Manrope",sans-serif;font-size:16px;font-weight:400;line-height:24px;padding:2px 10px}
 @media (max-width:809px){.pcard{width:100%}}
+
+/* ---- entrance animations: slower, Framer-like spring ---- */
+.ap{transition:opacity .9s ease var(--ad,0s),transform 1.2s cubic-bezier(.22,1,.36,1) var(--ad,0s)}
+.rise{will-change:transform,opacity;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s linear}
+.workexp .line-btn.ap{transform:translateY(60px)}
+.workexp .line-btn.ap.in{transform:none}
