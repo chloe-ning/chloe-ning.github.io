@@ -349,8 +349,8 @@ body.loaded .hero-arrow{opacity:1;transform:none}
 .pcard:hover .media .bg{transform:scale(1.2);filter:blur(5px)}
 .pcard .media::after{opacity:0;transition:opacity .5s ease;z-index:1}
 .pcard:hover .media::after{opacity:1}
-.pcard .logo{width:280px;height:auto;transition:width .5s cubic-bezier(.16,1,.3,1)}
-.pcard:hover .logo{width:200px}
+.pcard .logo{width:280px;height:46px;object-fit:contain;transition:width .5s cubic-bezier(.16,1,.3,1),height .5s cubic-bezier(.16,1,.3,1)}
+.pcard:hover .logo{width:200px;height:32.86px}
 .pcard .grain{z-index:2}
 
 /* "Portfolio" title: scroll-linked reveal (JS sets the vars) */
