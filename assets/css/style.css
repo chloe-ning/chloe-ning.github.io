@@ -571,3 +571,5 @@ body.menu-open .hero-name{opacity:0}
 /* phone screen recordings placed over project slides */
 .slices .vslide{position:relative}
 .slices .vslide video{position:absolute;object-fit:cover;background:#000;display:block}
+/* no focus ring after a mouse click on FAQ questions (keyboard focus still shows it) */
+.qa button:focus:not(:focus-visible){outline:none}

@@ -95,11 +95,9 @@
   if (stats) new IntersectionObserver(es => es.forEach(e => stats.classList.toggle('in', e.isIntersecting)), { threshold: 0.35 }).observe(stats);
 
   /* ---- FAQ accordion ---- */
+  // each question opens and closes on its own; opening one leaves the others as they are
   document.querySelectorAll('.qa button').forEach(b => b.addEventListener('click', () => {
-    const qa = b.closest('.qa');
-    const open = qa.classList.contains('open');
-    document.querySelectorAll('.qa').forEach(q => q.classList.remove('open'));
-    if (!open) qa.classList.add('open');
+    b.closest('.qa').classList.toggle('open');
   }));
 
   /* ---- hover tip on the long GATE project ---- */
