@@ -455,3 +455,7 @@ body.menu-open .hero-name{opacity:0}
 
 .menu li a{align-items:center}
 .menu li a sup{vertical-align:baseline;line-height:1;margin-top:0;position:relative;top:4px}
+
+/* tighter gap between "contact me" and the stats */
+.about{min-height:max(860px,108vh)}
+.about{padding-bottom:175px}
