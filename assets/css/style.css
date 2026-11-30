@@ -450,3 +450,5 @@ body.menu-open .hero-name{opacity:0}
 .ticker-track span{font-size:38px;letter-spacing:normal}
 .ticker-track img{height:60px;width:200px;object-fit:cover}
 @media (max-width:809px){.menu{padding-top:96px}.menu li{height:64px}.menu li a,.ticker-track span{font-size:28px}.ticker-track img{height:44px;width:146px}}
+
+.ticker-track img{border-radius:0}
