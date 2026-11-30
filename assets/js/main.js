@@ -57,15 +57,25 @@
   /* ---- rotating word in hero ---- */
   const rot = document.querySelector('.rotator');
   if (rot) {
-    const words = rot.querySelectorAll('span');
+    // append a copy of the first word so the list can keep moving up and loop seamlessly
+    rot.appendChild(rot.querySelector('span').cloneNode(true));
+    const words = [...rot.querySelectorAll('span')];
+    const last = words.length - 1;
     let i = 0;
-    const fit = () => (rot.style.width = Math.max(...[...words].map(w => w.scrollWidth)) + 'px');
+    const fit = () => (rot.style.width = Math.max(...words.map(w => w.scrollWidth)) + 'px');
     fit(); addEventListener('resize', fit);
     document.fonts && document.fonts.ready.then(fit);
-    setInterval(() => {
-      i = (i + 1) % words.length;
+    const move = (n, animate) => {
       const h = words[0].getBoundingClientRect().height;
-      words.forEach(w => (w.style.transform = `translateY(${-i * h}px)`));
+      words.forEach(w => { w.style.transition = animate ? '' : 'none'; w.style.transform = `translateY(${-n * h}px)`; });
+    };
+    setInterval(() => {
+      i += 1;
+      move(i, true);
+      if (i === last) {
+        // landed on the copy of the first word: jump back to the real one without animating
+        setTimeout(() => { i = 0; move(0, false); }, 850);
+      }
     }, 2400);
   }
 
