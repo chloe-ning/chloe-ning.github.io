@@ -509,3 +509,9 @@ body.menu-open .hero-name{opacity:0}
 .wcard::after,.wcard .hov{border-radius:inherit}
 .wido .ap{transition:opacity .55s ease var(--ad,0s),transform .7s cubic-bezier(.2,.9,.3,1) var(--ad,0s)}
 @media (max-width:1199px){.wcard:first-child,.wcard:last-child{border-radius:0}.wcard + .wcard{margin-left:0}}
+
+/* hover dots must not move (an older icon-lift rule was also hitting them) */
+.wcard .hov,.wcard:hover .hov{transform:none!important;top:0;left:0;margin:0}
+.wcard:hover img:not(.hov){transform:none!important}
+.wcard .hov{top:-1px;left:-1px;width:calc(100% + 2px)}
+.wcard::after{top:-1px}
