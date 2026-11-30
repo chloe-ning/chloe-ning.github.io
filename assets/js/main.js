@@ -150,8 +150,11 @@
       // logos fly from the centre to their spots
       if (about && logos.length) {
         const r = about.getBoundingClientRect();
-        const p = clamp(1 - r.top / vh);
-        const e = 1 - Math.pow(1 - p, 3);
+        // linear, like Framer's scroll transform: starts when the section enters at the bottom,
+        // finishes when the section's bottom reaches the bottom of the screen
+        // matched to the Framer site: about a quarter of the way out when the section is half on screen,
+        // fully out once the section's middle has scrolled past the top
+        const e = clamp((vh - r.top) / (vh * 1.6));
         logos.forEach(({ img, from }) => {
           img.style.transform = `translate(${lerp(from[0], 0, e)}px,${lerp(from[1], 0, e)}px) scale(${lerp(0.5, 1, e)}) rotate(${lerp(0, from[2], e)}deg)`;
         });
