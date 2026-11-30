@@ -549,3 +549,11 @@ body.menu-open .hero-name{opacity:0}
 .scard:hover .ic .roll{transform:translateY(-36px)}
 .scard:hover .bd{opacity:.3}
 @media (max-width:900px){.scard{height:auto}.scard .bd{gap:28px}}
+
+/* Selected works caption: fade the pieces, never the tags' parent.
+   An ancestor with opacity < 1 cuts the tags' backdrop blur off from the photo,
+   so they flashed white during the fade. */
+.wk .cap{opacity:1!important;transform:none!important;background:none;transition:none;isolation:isolate}
+.wk .cap::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,16,0) 0%,rgba(14,14,16,.6) 100%);opacity:0;transition:opacity .4s}
+.wk .cap b,.wk .cap span{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.wk:hover .cap::before,.wk:hover .cap b,.wk:hover .cap span{opacity:1;transform:none}
