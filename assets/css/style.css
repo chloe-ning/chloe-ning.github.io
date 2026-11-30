@@ -452,3 +452,6 @@ body.menu-open .hero-name{opacity:0}
 @media (max-width:809px){.menu{padding-top:96px}.menu li{height:64px}.menu li a,.ticker-track span{font-size:28px}.ticker-track img{height:44px;width:146px}}
 
 .ticker-track img{border-radius:0}
+
+.menu li a{align-items:center}
+.menu li a sup{vertical-align:baseline;line-height:1;margin-top:0;position:relative;top:4px}
