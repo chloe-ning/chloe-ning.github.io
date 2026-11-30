@@ -459,3 +459,21 @@ body.menu-open .hero-name{opacity:0}
 /* tighter gap between "contact me" and the stats */
 .about{min-height:max(860px,108vh)}
 .about{padding-bottom:175px}
+
+/* ---- What I Do: exact Framer sizes + hover dotted background ---- */
+.wido{padding:84px var(--pad);min-height:800px}
+.wido .head{margin-bottom:80px;align-items:center}
+.wido h2{font-size:64px;line-height:72px;letter-spacing:-.03em;gap:16px}
+.wido .sub{font-family:"Inter","PingFang SC",sans-serif;font-size:16px;line-height:24px;color:#999}
+.wido .cards{border:0;border-radius:24px;padding:1px;gap:1px;background:linear-gradient(147deg,#6e6e6e 0%,#333 100%)}
+.wcard,.wcard + .wcard{border:0;background:#000;min-height:478px;padding:63px 31px;overflow:hidden}
+.wcard:first-child{border-radius:23px 0 0 23px}
+.wcard:last-child{border-radius:0 23px 23px 0}
+.wcard img:not(.hov){width:152px;height:152px;margin:0 auto 40px;transform:none!important}
+.wcard .hov{position:absolute;left:0;top:0;width:100%;height:152px;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.wcard:hover .hov{opacity:1}
+.wcard .no{font-family:"Inter",sans-serif;font-size:14px;font-weight:500;line-height:20px;color:#eee;margin-bottom:14px}
+.wcard h3{font-family:"Inter","PingFang SC",sans-serif;font-size:24px;font-weight:500;line-height:30px;color:#eee;margin-bottom:24px}
+.wcard p{font-family:"Inter","PingFang SC",sans-serif;font-size:16px;line-height:24px;color:#999}
+.wcard.dots{background-image:none}.wcard.dots::before{display:none}
+@media (max-width:1199px){.wcard:first-child,.wcard:last-child{border-radius:0}.wido .cards{gap:1px}}
