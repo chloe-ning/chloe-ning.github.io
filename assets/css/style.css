@@ -557,3 +557,14 @@ body.menu-open .hero-name{opacity:0}
 .wk .cap::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,16,0) 0%,rgba(14,14,16,.6) 100%);opacity:0;transition:opacity .4s}
 .wk .cap b,.wk .cap span{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
 .wk:hover .cap::before,.wk:hover .cap b,.wk:hover .cap span{opacity:1;transform:none}
+
+/* Contact: lighter rule next to the label, CV button widens on hover (Framer) */
+.faq .sec::after{background:#f7f7f7}
+.btn-dark.cv{gap:0;height:48px;padding:12px 24px;border-radius:16px;font-family:"Instrument Sans","PingFang SC",sans-serif;font-size:16px;line-height:20.8px;font-weight:500;background:#111;transform:none!important;
+  transition:background .35s cubic-bezier(.44,0,.56,1)}
+.btn-dark.cv .meta{display:grid;grid-template-columns:0fr;opacity:0;color:rgba(255,255,255,.75);white-space:nowrap;
+  transition:grid-template-columns .35s cubic-bezier(.44,0,.56,1),opacity .35s,margin-left .35s cubic-bezier(.44,0,.56,1)}
+.btn-dark.cv .meta>span{overflow:hidden;min-width:0}
+.btn-dark.cv:hover{background:#7430f7}
+.btn-dark.cv:hover .meta{grid-template-columns:1fr;opacity:1;margin-left:12px}
+.btn-dark.cv:focus:not(:focus-visible){outline:none}
