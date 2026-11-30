@@ -440,3 +440,13 @@ body.menu-open .menu ul{opacity:1;transform:none}
 .hero-name span:not(.nm){line-height:1;padding-top:3px}
 body.menu-open .hero-name{opacity:0}
 @media (max-width:809px){.hero-name{top:8px;left:16px;height:48px;gap:16px}}
+
+/* ---- menu overlay: exact Framer sizes ---- */
+.menu{justify-content:flex-start;padding-top:124px}
+.menu li{height:80px}
+.menu li a{font-size:38px;gap:10px;letter-spacing:normal}
+.menu li a sup{font-size:12px;color:rgba(255,255,255,.4);margin-top:-14px}
+.ticker-track{gap:46px;padding-left:18px}
+.ticker-track span{font-size:38px;letter-spacing:normal}
+.ticker-track img{height:60px;width:200px;object-fit:cover}
+@media (max-width:809px){.menu{padding-top:96px}.menu li{height:64px}.menu li a,.ticker-track span{font-size:28px}.ticker-track img{height:44px;width:146px}}
