@@ -433,3 +433,10 @@ body.menu-open .menu ul{opacity:1;transform:none}
 
 .hero-name .nm{font-family:"Manrope",sans-serif}
 .hero-title .row2{margin-top:10px}
+
+/* ---- name row: above the top overlay, tighter, centred on the menu button ---- */
+.hero-name{position:absolute;top:10px;left:30px;height:54px;z-index:60;display:flex;align-items:center;gap:28px;color:#fff;pointer-events:none}
+.hero-name .nm{line-height:1}
+.hero-name span:not(.nm){line-height:1;padding-top:3px}
+body.menu-open .hero-name{opacity:0}
+@media (max-width:809px){.hero-name{top:8px;left:16px;height:48px;gap:16px}}
