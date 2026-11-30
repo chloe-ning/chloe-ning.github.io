@@ -202,4 +202,17 @@
   addEventListener('resize', onScroll);
   onScroll();
   if (top) top.addEventListener('click', () => (lenis ? lenis.scrollTo(0, { duration: 1.4 }) : scrollTo({ top: 0, behavior: 'smooth' })));
+
+  /* ---- slide videos: load when close, play only while on screen ---- */
+  const vids = document.querySelectorAll('.vslide video');
+  if (vids.length) {
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      } else v.pause();
+    }), { rootMargin: '300px 0px' });
+    vids.forEach(v => vio.observe(v));
+  }
 })();

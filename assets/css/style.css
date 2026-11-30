@@ -568,3 +568,6 @@ body.menu-open .hero-name{opacity:0}
 .btn-dark.cv:hover{background:#7430f7}
 .btn-dark.cv:hover .meta{grid-template-columns:1fr;opacity:1;margin-left:12px}
 .btn-dark.cv:focus:not(:focus-visible){outline:none}
+/* phone screen recordings placed over project slides */
+.slices .vslide{position:relative}
+.slices .vslide video{position:absolute;object-fit:cover;background:#000;display:block}
