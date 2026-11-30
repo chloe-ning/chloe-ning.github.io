@@ -152,9 +152,9 @@
         const r = about.getBoundingClientRect();
         // linear, like Framer's scroll transform: starts when the section enters at the bottom,
         // finishes when the section's bottom reaches the bottom of the screen
-        // matched to the Framer site: about a quarter of the way out when the section is half on screen,
-        // fully out once the section's middle has scrolled past the top
-        const e = clamp((vh - r.top) / (vh * 1.6));
+        // linear: starts as the section enters at the bottom,
+        // every logo is in place by the time the section reaches the top of the screen
+        const e = clamp((vh - r.top) / vh); // done once the section fills the screen
         logos.forEach(({ img, from }) => {
           img.style.transform = `translate(${lerp(from[0], 0, e)}px,${lerp(from[1], 0, e)}px) scale(${lerp(0.5, 1, e)}) rotate(${lerp(0, from[2], e)}deg)`;
         });
