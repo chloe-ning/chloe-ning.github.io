@@ -130,15 +130,22 @@
   const tabs = [...document.querySelectorAll('.pbar .tabs a')];
   const tabTargets = tabs.map(a => document.querySelector(a.getAttribute('href')));
   const riseRows = [...document.querySelectorAll('.rise')];
-  let lastY = scrollY;
+  let lastY = scrollY, anchorY = scrollY, dir = 0;
 
   function onScroll() {
     const y = scrollY, vh = innerHeight;
 
     // nav: hide on scroll down, show on scroll up
+    // measured from where the scroll direction last changed, so slow trackpad scrolls
+    // (a couple of pixels per frame) still count
+    if (y !== lastY) {
+      const d = y > lastY ? 1 : -1;
+      if (d !== dir) { dir = d; anchorY = lastY; }
+    }
     if (!body.classList.contains('menu-open')) {
-      if (y > 120 && y > lastY + 4) body.classList.add('nav-hidden');
-      else if (y < lastY - 4 || y <= 120) body.classList.remove('nav-hidden');
+      if (y <= 120) body.classList.remove('nav-hidden');
+      else if (dir > 0 && y - anchorY > 10) body.classList.add('nav-hidden');
+      else if (dir < 0 && anchorY - y > 10) body.classList.remove('nav-hidden');
     }
     lastY = y;
 
