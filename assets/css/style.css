@@ -491,3 +491,9 @@ body.menu-open .hero-name{opacity:0}
 .rise{will-change:transform,opacity;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s linear}
 .workexp .line-btn.ap{transform:translateY(60px)}
 .workexp .line-btn.ap.in{transform:none}
+
+/* ---- What I Do hover: Framer's glow + centred dot pattern ---- */
+.wcard .hov{object-position:center}
+.wcard::after{content:"";position:absolute;left:0;top:0;width:100%;height:215px;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 46%);opacity:0;transition:opacity .4s ease;pointer-events:none}
+.wcard:hover::after{opacity:1}
+.wido .cards{background:linear-gradient(147deg,#6e6e6e 0%,#333 41%)}
