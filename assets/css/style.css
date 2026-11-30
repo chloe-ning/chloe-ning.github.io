@@ -389,3 +389,11 @@ body.menu-open .menu ul{opacity:1;transform:none}
 
 .about{z-index:1}
 .hero{z-index:0}
+
+/* ---- match Framer: hero photo framing + menu button size ---- */
+.hero-bg img{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1.42;object-fit:cover;object-position:left top;opacity:1;filter:none}
+.hero-bg::after{display:none}
+.topnav{padding:10px 30px 40px}
+.menu-btn{width:80px;height:54px;font-size:18px;font-family:"Manrope",sans-serif}
+.menu-btn .x{font-size:24px}
+@media (max-width:809px){.topnav{padding:8px 16px 30px}.menu-btn{width:72px;height:48px;font-size:16px}}

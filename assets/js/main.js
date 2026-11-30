@@ -36,6 +36,7 @@
 
   /* ---- intro ---- */
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('loaded')));
+  setTimeout(() => body.classList.add('loaded'), 120);
 
   /* ---- menu overlay ---- */
   const btn = document.querySelector('.menu-btn');
