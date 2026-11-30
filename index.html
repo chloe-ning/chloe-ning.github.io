@@ -40,9 +40,9 @@
   <div class="hero-name"><span class="nm">Chloe</span><span>Based in Barcelona</span><span>18310880363</span></div>
   <div class="hero-title wrap">
     <div>
-      <div class="lab">Portfolio</div>
-      <div class="h1">Designing</div>
-      <div class="row2 h1"><span class="for">for</span><span class="rotator"><span>Products</span><span>You</span><span>Customer</span><span>All</span></span></div>
+      <div class="lab hl">Portfolio</div>
+      <div class="h1 hl d1">Designing</div>
+      <div class="row2 h1 hl d2"><span class="for">for</span><span class="rotator"><span>Products</span><span>You</span><span>Customer</span><span>All</span></span></div>
     </div>
     <svg class="hero-arrow" viewBox="0 0 116 115" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"><path d="M1 1 L115 114 M115 0 V114 M0 114 H115"/></svg>
   </div>
@@ -64,7 +64,7 @@
 热衷将全球化审美融入产品设计，
 在逻辑可用性与情感美学之间架起桥梁，
 打造流畅而有影响力的用户体验。</p>
-      <a class="line-btn" href="#faq">contact me <i class="ph-thin ph-arrow-up-right"></i></a>
+      <a class="line-btn" href="#faq"><span>contact me</span> <i class="ph-thin ph-arrow-up-right"></i></a>
     </div>
   </div>
   <div class="stats">
@@ -81,7 +81,7 @@
   <div class="wrap">
     <div class="top">
       <div class="l">
-        <span class="pill">WORK EXPERIENCE</span>
+        <span class="pill ap" style="--ay:100px;--ar:3deg">WORK EXPERIENCE</span>
         <p class="lead">13 年设计工作经验，专家级 UX/UI 岗位，3 年半 UX Leader 管理经验，带领 20+ 人设计团队；历经腾讯、小米、百度、京东、微博与 Gate.io，从智能硬件、社交产品到 Web3 金融平台。</p>
       </div>
       <a class="line-btn" href="assets/Chloe_CV.pdf" target="_blank" rel="noopener">下载 CV</a>
@@ -94,14 +94,14 @@
 <section class="wido" id="what-we-do">
   <div class="wrap">
     <div class="head">
-      <h2><em>What</em><span class="grad">I Do</span></h2>
-      <p class="sub">13 年一线大厂经验，从智能硬件到 Web3 金融，用设计驱动业务增长。</p>
+      <h2 class="ap" style="--ad:.4s"><em>What</em><span class="grad">I Do</span></h2>
+      <p class="sub ap" style="--ad:.5s">13 年一线大厂经验，从智能硬件到 Web3 金融，用设计驱动业务增长。</p>
     </div>
     <div class="cards">
-      <div class="wcard reveal"><img src="assets/home/wid-1.webp" alt=""><div class="no">/01</div><h3>设计体系搭建</h3><p>从 0 到 1 搭建组件库，让多条产品线保持一致、提效交付。</p></div>
-      <div class="wcard reveal"><img src="assets/home/wid-2.webp" alt=""><div class="no">/02</div><h3>大规模 C 端产品</h3><p>参与腾讯体育、QQ、微博等亿级用户产品，设计内容与社交场景的核心体验。</p></div>
-      <div class="wcard dots reveal"><img src="assets/home/wid-3.webp" alt=""><div class="no">/03</div><h3>金融与 Web3 产品</h3><p>主导交易所、钱包、NFT、Launchpad 等复杂金融产品，兼顾专业与易用。</p></div>
-      <div class="wcard reveal"><img src="assets/home/wid-4.webp" alt=""><div class="no">/04</div><h3>团队管理与业务驱动</h3><p>带领 20+ 人设计团队，从体验视角推动业务目标落地。</p></div>
+      <div class="wcard ap" style="--ad:.6s"><img src="assets/home/wid-1.webp" alt=""><div class="no">/01</div><h3>设计体系搭建</h3><p>从 0 到 1 搭建组件库，让多条产品线保持一致、提效交付。</p></div>
+      <div class="wcard ap" style="--ad:.7s"><img src="assets/home/wid-2.webp" alt=""><div class="no">/02</div><h3>大规模 C 端产品</h3><p>参与腾讯体育、QQ、微博等亿级用户产品，设计内容与社交场景的核心体验。</p></div>
+      <div class="wcard dots ap" style="--ad:.8s"><img src="assets/home/wid-3.webp" alt=""><div class="no">/03</div><h3>金融与 Web3 产品</h3><p>主导交易所、钱包、NFT、Launchpad 等复杂金融产品，兼顾专业与易用。</p></div>
+      <div class="wcard ap" style="--ad:.9s"><img src="assets/home/wid-4.webp" alt=""><div class="no">/04</div><h3>团队管理与业务驱动</h3><p>带领 20+ 人设计团队，从体验视角推动业务目标落地。</p></div>
     </div>
   </div>
 </section>
@@ -223,8 +223,10 @@ const JOBS=[
 ["JD.com","2017.07–2018.10","IDC JDC · UX Designer","京东微联 APP 产品设计、叮咚 Play 触屏音箱语音购物产品设计、京东智能小屏冰箱产品设计、京东智能大屏冰箱智能管理系统设计、京东商旅产品设计"],
 ["xiaomi","2014.04–2017.07","UED · UI Designer","MI TV 轻应用界面设计、智能 K 歌硬件系统界面设计、智能硬件多端界面适配"],
 ["PHILIPS","2013.06–2014.04","UED · Visual Designer","飞利浦智能硬件产品商品详情页视觉设计、企业 VI 设计、宣传与市场用图设计、网站搭建与维护、展会主视觉设计"]];
-document.getElementById('jobs').innerHTML=JOBS.map(j=>`<div class="job reveal"><div class="co">${j[0]}<small>${j[1]}</small></div><div><div class="role">${j[2]}</div><div class="desc">${j[3]}</div></div></div>`).join('');
+const PICS={"Gate.io":"job-gate","Tencent":"job-tencent","Weibo":"job-weibo","JD.com":"job-jd"};
+document.getElementById('jobs').innerHTML=JOBS.map((j,i)=>`<div class="job${i<5?' ap':''}" style="--ay:50px">${PICS[j[0]]?`<img class="pic" src="assets/home/${PICS[j[0]]}.webp" alt="">`:''}<div class="co">${j[0]}<small>${j[1]}</small></div><div><div class="role">${j[2]}</div><div class="desc">${j[3]}</div></div></div>`).join('');
 </script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
