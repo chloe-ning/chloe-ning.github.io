@@ -214,17 +214,20 @@
 
 <div class="tip"></div>
 <script>
-// work experience rows
+// work experience rows: [company, dates, text (line 1 = role), tags, highlight tag]
 const JOBS=[
-["Gate.io","2022.10–2026.5","GDC · UX Leader","交易所：金融、资产、账户、VIP、机构、币圈、法币交易、活动等设计；Web3：Web3 钱包、硬件钱包、交易、NFT、Startup、铭文等设计；公共：组件规范搭建；团队管理：UE 团队 20+ 人、金融团队 15+ 人"],
-["Baidu","2022.7–2022.10","Baidu UX","度小满金融借贷业务设计"],
-["Tencent","2019.1–2022.7","ISUX MXD · UX Designer","腾讯体育 APP 生态交互搭建、腾讯体育 APP 基础赛事设计、QQ 元宇宙设计、电商、空间、频道机器人设计"],
-["Weibo","2018.11–2019.01","UDC · UX Designer","微博 Feeds 流设计、微博发布器设计、微博正文设计、问答产品设计、新鲜事产品设计"],
-["JD.com","2017.07–2018.10","IDC JDC · UX Designer","京东微联 APP 产品设计、叮咚 Play 触屏音箱语音购物产品设计、京东智能小屏冰箱产品设计、京东智能大屏冰箱智能管理系统设计、京东商旅产品设计"],
-["xiaomi","2014.04–2017.07","UED · UI Designer","MI TV 轻应用界面设计、智能 K 歌硬件系统界面设计、智能硬件多端界面适配"],
-["PHILIPS","2013.06–2014.04","UED · Visual Designer","飞利浦智能硬件产品商品详情页视觉设计、企业 VI 设计、宣传与市场用图设计、网站搭建与维护、展会主视觉设计"]];
-const PICS={"Gate.io":"job-gate","Tencent":"job-tencent","Weibo":"job-weibo","JD.com":"job-jd"};
-document.getElementById('jobs').innerHTML=JOBS.map((j,i)=>`<div class="job${i<5?' ap':''}" style="--ay:50px">${PICS[j[0]]?`<img class="pic" src="assets/home/${PICS[j[0]]}.webp" alt="">`:''}<div class="co">${j[0]}<small>${j[1]}</small></div><div><div class="role">${j[2]}</div><div class="desc">${j[3]}</div></div></div>`).join('');
+["Gate.io","2022.10–2026.5","GDC · UX Leader\n交易所：金融、资产、账户、VIP、机构、币圈、法币交易、活动等设计\nWeb3：Web3 钱包、硬件钱包、交易、NFT、Startup、铭文等设计\n公共：组件规范搭建\n团队管理：UE 团队 20+ 人、金融团队 15+ 人",["角色转变：设计专家、UX leader、金融 leader"],"S级绩效成绩"],
+["Baidu","2022.7–2022.10","Baidu UX\n度小满金融借贷业务设计",[],""],
+["Tencent","2019.1–2022.7","ISUX MXD · UX Designer\n腾讯体育 APP 生态交互搭建\n腾讯体育 APP 基础赛事设计\nQQ 元宇宙设计\n电商、空间、频道机器人设计",[],"2019、2020、2021 连续三年5星员工"],
+["Weibo","2018.11–2019.01","UDC · UX Designer\n微博 Feeds 流设计\n微博发布器设计\n微博正文设计\n问答产品设计\n新鲜事产品设计",["Weibo Trending Topics design"],""],
+["JD.com","2017.07–2018.10","IDC JDC · UX Designer\n京东微联 APP 产品设计\n叮咚 Play 触屏音箱语音购物产品设计\n京东智能小屏冰箱产品设计\n京东智能大屏冰箱智能管理系统设计\n京东商旅产品设计",["Voice interaction design","Hardware UI design"],""],
+["xiaomi","2014.04–2017.07","UED · UI Designer\nMI TV 轻应用界面设计\n智能 K 歌硬件系统界面设计\n智能硬件多端界面适配",["TV UI design"],""],
+["PHILIPS","2013.06–2014.04","UED · Visual Designer\n飞利浦智能硬件产品商品详情页视觉设计\n企业 VI 设计\n宣传与市场用图设计\n网站搭建与维护\n展会主视觉设计",["E-commerce visual design","Web design","Marketing design"],""]];
+const tag=(t,hi)=>`<span class="jtag${hi?' hi':''}"><i>#</i>${t}</span>`;
+document.getElementById('jobs').innerHTML=JOBS.map((j,i)=>{
+  const tags=j[3].map(t=>tag(t)).join('')+(j[4]?(j[3].length?'<span class="br"></span>':'')+tag(j[4],1):'');
+  return `<div class="job${i<5?' ap':''}" style="--ay:50px"><div class="co">${j[0]}<small>${j[1]}</small></div><div class="jtext"><p class="desc">${j[2]}</p>${tags?`<div class="jtags">${tags}</div>`:''}</div></div>`;
+}).join('');
 </script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/js/main.js"></script>

@@ -135,7 +135,7 @@
 
     if (!reduce) {
       // hero parallax (Framer speed 40)
-      if (hero && y < vh * 1.5) hero.style.transform = `translate3d(0,${y * 0.4}px,0)`;
+      if (hero) hero.style.transform = `translate3d(0,${Math.min(y, vh * 1.5) * 0.4}px,0)`;
 
       // logos fly from the centre to their spots
       if (about && logos.length) {
